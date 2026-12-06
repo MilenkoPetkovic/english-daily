@@ -511,7 +511,8 @@ window.PRON = [
 window.addEventListener("error",e=>{const m=document.getElementById("main");if(m&&m.textContent.includes("Loading"))m.innerHTML="<p style=\"padding:24px\">Something went wrong: "+String(e.message).replace(/</g,"&lt;")+"</p>"});
 </script>
 <script>
-{
+(function(){
+"use strict";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='english-daily-v1';
@@ -770,7 +771,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='
 let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();if(!V)render()}});
 render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
-}
+})();
 </script>
 </body>
 </html>

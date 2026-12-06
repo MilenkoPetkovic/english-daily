@@ -173,7 +173,343 @@ th{font-size:13px;color:var(--mut)}
 <button data-a="tab" data-v="learn" id="t-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C5 4 9 4 12 6c3-2 7-2 10-.5V19c-3-1.5-7-1.5-10 .5-3-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg>Self-learning</button>
 </div></nav>
 <div id="toast" role="status"></div>
-<script src="data.js"></script>
+<script>
+// Content for English Daily — B1 → B2, written for Serbian native speakers.
+// Edit freely: every list below is plain data.
+
+// [English, Serbian, example sentence]
+window.VOCAB = [
+["achieve","postići","She achieved her goal of running a marathon."],
+["afford","priuštiti sebi","I can't afford a new car right now."],
+["appreciate","ceniti, biti zahvalan","I really appreciate your help."],
+["approach","pristup; prići","We need a different approach to this problem."],
+["assume","pretpostaviti","I assume you've already eaten."],
+["avoid","izbeći","Try to avoid driving in the rush hour."],
+["aware","svestan","Are you aware of the risks?"],
+["benefit","korist, prednost","One benefit of cycling is that it's free."],
+["challenge","izazov","Learning a language is a real challenge."],
+["claim","tvrditi","He claims he saw a UFO."],
+["complain","žaliti se","She complained about the noise."],
+["consider","razmotriti","Have you considered moving abroad?"],
+["convince","ubediti","He convinced me to try sushi."],
+["deal with","izaći na kraj sa, rešiti","I'll deal with the problem tomorrow."],
+["decrease","smanjiti (se)","Prices decreased by ten percent."],
+["demand","potražnja; zahtev","There's a high demand for IT specialists."],
+["efficient","efikasan","This heater is very efficient."],
+["encourage","podsticati, ohrabriti","My parents encouraged me to travel."],
+["enormous","ogroman","They live in an enormous house."],
+["environment","životna sredina; okruženje","We must protect the environment."],
+["estimate","proceniti","They estimate the cost at two thousand euros."],
+["evidence","dokaz(i)","There is no evidence that he did it."],
+["expand","proširiti (se)","The company plans to expand into Asia."],
+["familiar","poznat","Your face looks familiar."],
+["feature","karakteristika, funkcija","The phone has some great new features."],
+["frequently","često","I frequently work from home."],
+["gain","steći, dobiti","She gained a lot of experience abroad."],
+["genuine","pravi, iskren","He showed genuine interest in the project."],
+["handle","izaći na kraj sa","Can you handle the pressure?"],
+["hesitate","oklevati","Don't hesitate to ask."],
+["improve","poboljšati","I want to improve my English."],
+["in charge of","zadužen za","Who's in charge of marketing?"],
+["increase","povećati (se)","The population increased rapidly."],
+["involve","uključivati, podrazumevati","The job involves a lot of travel."],
+["issue","pitanje, problem","This is an important issue."],
+["likely","verovatno","It's likely to rain later."],
+["maintain","održavati","It's expensive to maintain an old house."],
+["mention","pomenuti","She didn't mention her new job."],
+["obvious","očigledan","The answer is obvious."],
+["occur","desiti se, pasti na pamet","The accident occurred at six in the morning."],
+["opportunity","prilika","This is a great opportunity for you."],
+["otherwise","inače","Hurry up, otherwise we'll be late."],
+["persuade","nagovoriti","I persuaded him to stay."],
+["postpone","odložiti","The match was postponed because of the rain."],
+["prevent","sprečiti","Wash your hands to prevent infection."],
+["purpose","svrha","What's the purpose of your visit?"],
+["reliable","pouzdan","I need a reliable car."],
+["rely on","osloniti se na","You can always rely on me."],
+["require","zahtevati","The job requires good English."],
+["responsible for","odgovoran za","Who is responsible for this mess?"],
+["reveal","otkriti","She finally revealed her secret."],
+["satisfied","zadovoljan","Are you satisfied with the result?"],
+["significant","značajan","There's been a significant change."],
+["solve","rešiti","We solved the problem together."],
+["spare time","slobodno vreme","What do you do in your spare time?"],
+["struggle","mučiti se, boriti se","I struggled to understand his accent."],
+["suggest","predložiti","I suggest we leave early."],
+["suitable","odgovarajući, pogodan","This film isn't suitable for children."],
+["support","podrška; podržati","Thanks for your support."],
+["surprisingly","iznenađujuće","The exam was surprisingly easy."],
+["take advantage of","iskoristiti","Let's take advantage of the good weather."],
+["temporary","privremen","It's only a temporary job."],
+["tend to","obično (imati naviku da)","I tend to wake up early."],
+["thorough","temeljan","The doctor did a thorough check."],
+["throughout","tokom celog","It rained throughout the day."],
+["upset","uznemiren, potresen","She was upset about the news."],
+["valuable","vredan, dragocen","Thanks for the valuable advice."],
+["whereas","dok (za kontrast)","I like tea, whereas my wife prefers coffee."],
+["worth","vredan (truda)","The museum is worth visiting."],
+["anxious","zabrinut, nervozan","I always feel anxious before exams."],
+["commute","putovati na posao","I commute to work by train."],
+["deadline","rok","The deadline is on Friday."],
+["negotiate","pregovarati","We negotiated a better price."],
+["reluctant","nevoljan","He was reluctant to help us."],
+["straightforward","jednostavan, jasan","The instructions are straightforward."],
+["overwhelmed","preopterećen, preplavljen","I felt overwhelmed by all the work."],
+["eager","željan, nestrpljiv","The kids were eager to start."],
+["recover","oporaviti se","It took him weeks to recover from the flu."],
+["insist","insistirati","She insisted on paying for dinner."],
+["apparently","navodno, izgleda","Apparently, the shop is closed on Sundays."]
+];
+
+window.PHRASAL = [
+["give up","odustati; prestati","Don't give up — you're almost there!"],
+["find out","saznati","I found out the truth yesterday."],
+["look after","brinuti o","Can you look after my cat this weekend?"],
+["put off","odložiti","Stop putting off your homework."],
+["turn down","odbiti; utišati","She turned down the job offer."],
+["carry on","nastaviti","Carry on, I'm listening."],
+["figure out","shvatiti, provaliti","I can't figure out how this works."],
+["get along with","slagati se sa","I get along well with my colleagues."],
+["run out of","ostati bez","We've run out of milk."],
+["come up with","smisliti","She came up with a great idea."],
+["set up","osnovati, postaviti","They set up a company in 2020."],
+["look forward to","radovati se","I'm looking forward to the weekend."],
+["bring up","pokrenuti temu; odgajiti","Don't bring up politics at dinner."],
+["turn up","pojaviti se","He turned up an hour late."],
+["take up","početi (hobi)","I've taken up yoga."],
+["break down","pokvariti se","Our car broke down on the motorway."],
+["get over","preboleti","It took her months to get over it."],
+["point out","ukazati na","He pointed out a mistake in my report."],
+["fill in","popuniti","Please fill in this form."],
+["show off","praviti se važan","Stop showing off!"],
+["work out","vežbati; rešiti","I work out three times a week."],
+["call off","otkazati","The concert was called off."],
+["look up","potražiti (u rečniku)","Look up the word in the dictionary."],
+["make up","izmisliti; pomiriti se","He made up an excuse."],
+["sort out","srediti, rešiti","I need to sort out my papers."],
+["catch up with","sustići; nadoknaditi","Let's catch up over coffee."]
+];
+
+window.IDIOMS = [
+["a piece of cake","mačji kašalj","The test was a piece of cake."],
+["break the ice","probiti led","He told a joke to break the ice."],
+["under the weather","ne osećati se dobro","I'm feeling a bit under the weather."],
+["hit the sack","otići na spavanje","I'm tired — time to hit the sack."],
+["cost an arm and a leg","koštati masno","That car cost an arm and a leg."],
+["once in a blue moon","retko kad","I eat fast food once in a blue moon."],
+["on the same page","na istoj talasnoj dužini","Let's make sure we're on the same page."],
+["call it a day","završiti za danas","We've done enough — let's call it a day."],
+["the ball is in your court","na tebi je potez","I've made my offer. The ball is in your court."],
+["get cold feet","uplašiti se u poslednjem trenutku","He got cold feet before the wedding."],
+["not my cup of tea","nije po mom ukusu","Opera is not my cup of tea."],
+["kill two birds with one stone","ubiti dve muve jednim udarcem","I'll kill two birds with one stone and shop on the way."],
+["spill the beans","izbrbljati tajnu","Come on, spill the beans!"],
+["better late than never","bolje ikad nego nikad","You finally came — better late than never."],
+["when pigs fly","kad na vrbi rodi grožđe","He'll clean his room when pigs fly."],
+["keep an eye on","pripaziti na","Can you keep an eye on my bag?"]
+];
+
+window.FALSE_FRIENDS = [
+["actual","stvaran, pravi (NE aktuelan = current)","The actual price was higher."],
+["eventually","na kraju, konačno (NE eventualno = possibly)","Eventually, we found the hotel."],
+["sympathetic","saosećajan (NE simpatičan = nice)","She was very sympathetic when I was ill."],
+["ambulance","kola hitne pomoći (NE ambulanta = clinic)","Call an ambulance!"],
+["gymnasium","fiskulturna sala (NE gimnazija = grammar school)","The kids play basketball in the gymnasium."],
+["fabric","tkanina (NE fabrika = factory)","This fabric is soft."],
+["magazine","časopis (NE magacin = warehouse)","I read a magazine on the plane."],
+["lecture","predavanje (NE lektira = required reading)","The lecture starts at nine."],
+["sensible","razuman (NE senzibilan = sensitive)","That's a sensible decision."],
+["recipe","recept za jelo (lekarski = prescription)","Can you give me the recipe for this cake?"],
+["billion","milijarda (NE bilion = trillion)","The company is worth two billion dollars."],
+["preservative","konzervans (NE prezervativ = condom)","This juice has no preservatives."],
+["novel","roman (NE novela; novine = newspaper)","I'm reading a novel by Ivo Andrić."],
+["concourse","hol, prolaz (NE konkurs = vacancy)","Meet me in the station concourse."],
+["argument","svađa; argument","They had an argument about money."],
+["mark","ocena; oznaka (NE marka = brand)","She got good marks at school."]
+];
+
+window.COLLOCATIONS = [
+["make a mistake","pogrešiti","Everyone makes mistakes."],
+["take a photo","slikati","Can you take a photo of us?"],
+["pay attention","obratiti pažnju","Please pay attention to the details."],
+["catch a cold","prehladiti se","I caught a cold last week."],
+["keep in touch","ostati u kontaktu","Let's keep in touch!"],
+["save time","uštedeti vreme","Online shopping saves time."],
+["break a promise","prekršiti obećanje","Never break a promise."],
+["heavy rain","jaka kiša","Heavy rain is expected tonight."],
+["strong coffee","jaka kafa","I need a strong coffee."],
+["do business","poslovati","We do business with German companies."],
+["have a look","pogledati","Let me have a look."],
+["take a break","napraviti pauzu","Let's take a ten-minute break."],
+["run a business","voditi posao","She runs a small business."],
+["give someone a lift","povesti nekoga kolima","Can you give me a lift to the station?"],
+["make progress","napredovati","You're making great progress."],
+["draw a conclusion","izvući zaključak","It's too early to draw conclusions."]
+];
+
+// Grammar questions — t: topic, q: question, o: options, a: index of correct option, e: explanation (Serbian)
+window.QS = [
+{t:"articles",q:"She works as ___ engineer at a big company.",o:["a","an","the","—"],a:1,e:"Ispred samoglasničkog zvuka ide 'an'. Zanimanja uvek imaju član: I'm a teacher."},
+{t:"articles",q:"___ life is too short to drink bad coffee.",o:["The","A","—"],a:2,e:"Apstraktni pojmovi u opštem smislu (life, love, money) idu bez člana."},
+{t:"articles",q:"Can you close ___ door, please? It's cold.",o:["a","the","—"],a:1,e:"Oboje znamo o kojim vratima je reč → the."},
+{t:"articles",q:"I'd like to visit ___ United Kingdom next year.",o:["—","the","a"],a:1,e:"Države sa Kingdom, States, Republic ili u množini dobijaju 'the'."},
+{t:"articles",q:"He plays ___ guitar in a band.",o:["the","a","—"],a:0,e:"Instrumenti: play the guitar. Sportovi bez člana: play football."},
+{t:"articles",q:"It takes ___ hour to get there.",o:["a","an","the"],a:1,e:"'Hour' počinje samoglasničkim zvukom (h se ne čuje) → an hour."},
+{t:"pp",q:"I ___ to London three times.",o:["went","have been","was","have gone"],a:1,e:"Iskustvo bez određenog vremena → present perfect. 'Have gone' znači da je osoba još uvek tamo."},
+{t:"pp",q:"We ___ the film last night.",o:["have seen","saw","have saw","seen"],a:1,e:"Određeno vreme u prošlosti (last night) → past simple."},
+{t:"pp",q:"She has lived here ___ 2019.",o:["for","since","from","ago"],a:1,e:"since + tačka u vremenu; for + period (for five years)."},
+{t:"pp",q:"How long ___ each other?",o:["do you know","are you knowing","have you known","did you know"],a:2,e:"Srpski kaže 'Koliko dugo se znate?' u sadašnjem vremenu, a engleski koristi present perfect."},
+{t:"pp",q:"I ___ my keys. I can't get into the house.",o:["lost","have lost","had lose","am losing"],a:1,e:"Rezultat je važan sada → present perfect."},
+{t:"prep",q:"The meeting is ___ Monday ___ 10 o'clock.",o:["on / at","in / at","at / on","on / in"],a:0,e:"on + dan, at + tačno vreme."},
+{t:"prep",q:"I was born ___ 1995.",o:["on","at","in"],a:2,e:"in + godina, mesec, godišnje doba."},
+{t:"prep",q:"She's very good ___ maths.",o:["in","at","on","with"],a:1,e:"'Dobar u nečemu' = good at something."},
+{t:"prep",q:"It depends ___ the weather.",o:["of","from","on","in"],a:2,e:"'Zavisi od' = depend on, nikako 'from' ili 'of'."},
+{t:"prep",q:"We arrived ___ Belgrade late at night.",o:["to","in","at","on"],a:1,e:"arrive in + grad/država, arrive at + zgrada/aerodrom. Nikad 'arrive to'."},
+{t:"prep",q:"She's married ___ a doctor.",o:["with","to","for"],a:1,e:"'Udata za' = married to."},
+{t:"qo",q:"Where ___?",o:["you live","do you live","you do live","lives you"],a:1,e:"Upitna reč + pomoćni glagol + subjekat + glagol."},
+{t:"qo",q:"Do you know where ___?",o:["is the station","the station is","is station"],a:1,e:"Indirektno pitanje ima normalan red reči: subjekat + glagol."},
+{t:"qo",q:"What ___ yesterday?",o:["did happen","happened","happens"],a:1,e:"Kada je 'what/who' subjekat, ne koristimo did."},
+{t:"qo",q:"___ do you go to the gym?",o:["How much often","How often","How many","How long time"],a:1,e:"'Koliko često' = how often."},
+{t:"qo",q:"You're from Novi Sad, ___?",o:["isn't it","aren't you","don't you","no"],a:1,e:"Question tag ponavlja pomoćni glagol u suprotnom obliku: You are… → aren't you?"},
+{t:"cond",q:"If it ___ tomorrow, we'll stay at home.",o:["will rain","rains","rained","would rain"],a:1,e:"U prvom kondicionalu posle 'if' ide sadašnje vreme, ne will."},
+{t:"cond",q:"If I ___ you, I would take the job.",o:["am","was","were","be"],a:2,e:"Ustaljeni izraz: If I were you… (savet)."},
+{t:"cond",q:"If she had studied, she ___ the exam.",o:["would pass","would have passed","passed","will pass"],a:1,e:"Treći kondicional: If + had + V3, would have + V3."},
+{t:"cond",q:"I'll call you when I ___ home.",o:["get","will get","got","am getting"],a:0,e:"Posle when, as soon as, before, until — sadašnje vreme za budućnost."},
+{t:"cond",q:"What would you do if you ___ the lottery?",o:["win","won","would win","have won"],a:1,e:"Drugi kondicional: If + past, would + glagol."},
+{t:"ger",q:"I enjoy ___ in the morning.",o:["to run","running","run"],a:1,e:"Posle enjoy ide -ing."},
+{t:"ger",q:"She decided ___ abroad.",o:["studying","to study","study"],a:1,e:"Posle decide ide to + infinitiv."},
+{t:"ger",q:"I'm looking forward to ___ you.",o:["see","seeing","have seen"],a:1,e:"'to' je ovde predlog, pa sledi -ing."},
+{t:"ger",q:"He stopped ___ two years ago. He doesn't smoke now.",o:["to smoke","smoking","smoke"],a:1,e:"stop + -ing = prestati nešto da radiš."},
+{t:"ger",q:"Would you mind ___ the window?",o:["to open","opening","open"],a:1,e:"Posle mind ide -ing."},
+{t:"makedo",q:"Could you ___ me a favour?",o:["make","do","give"],a:1,e:"do someone a favour."},
+{t:"makedo",q:"I need to ___ a decision quickly.",o:["do","make","have"],a:1,e:"make a decision."},
+{t:"makedo",q:"Don't ___ so much noise!",o:["do","make"],a:1,e:"make noise."},
+{t:"makedo",q:"She ___ her homework every evening.",o:["makes","does"],a:1,e:"do homework."},
+{t:"makedo",q:"We ___ a lot of mistakes at first.",o:["did","made"],a:1,e:"make a mistake."},
+{t:"rep",q:"'I am tired.' → She said she ___ tired.",o:["is","was","has been","will be"],a:1,e:"U prepričanom govoru glagol ide korak unazad: am → was."},
+{t:"rep",q:"'Where do you work?' → He asked me where ___.",o:["I worked","did I work","do I work"],a:0,e:"Prepričano pitanje ima red reči izjave i nema do/did."},
+{t:"rep",q:"'Don't be late!' → They told us ___ late.",o:["not be","to not being","not to be","don't be"],a:2,e:"tell someone (not) to do something."},
+{t:"rep",q:"'I finished the report.' → He said he ___ the report.",o:["finished","had finished","has finished"],a:1,e:"Past simple → past perfect."},
+{t:"used",q:"I ___ live in Niš, but now I live in Belgrade.",o:["use to","used to","am used to"],a:1,e:"used to + infinitiv = nekada, ali više ne."},
+{t:"used",q:"Don't worry, I'm used to ___ early.",o:["get up","getting up","got up"],a:1,e:"be used to + -ing = biti navikao."},
+{t:"used",q:"Did you ___ play football as a child?",o:["used to","use to","using to"],a:1,e:"U pitanju i negaciji sa did: use to (bez d)."},
+{t:"used",q:"It took me months to get used to ___ on the left.",o:["drive","driving","drove"],a:1,e:"get used to + -ing = navikavati se."},
+{t:"ff",q:"'Aktuelno' (trenutno važno) in English is:",o:["actual","current","eventual"],a:1,e:"Actual = stvaran. Aktuelan = current."},
+{t:"ff",q:"'Eventualno' (možda) in English is:",o:["eventually","possibly","finally"],a:1,e:"Eventually = na kraju, konačno."},
+{t:"ff",q:"My brother is very ___. Everyone likes him.",o:["sympathetic","nice","sympatic"],a:1,e:"Sympathetic = saosećajan. Simpatičan = nice, likeable."},
+{t:"ff",q:"I need to see a doctor. Where's the nearest ___?",o:["ambulance","clinic","gymnasium"],a:1,e:"Ambulance = kola hitne pomoći. Ambulanta = clinic / doctor's surgery."},
+{t:"ff",q:"'Milijarda' in English is:",o:["milliard","billion","trillion"],a:1,e:"Billion = milijarda. Srpski bilion = trillion."}
+];
+
+// [Serbian, [accepted English answers], hint]
+window.TR = [
+["Živim u Beogradu već pet godina.",["I have lived in Belgrade for five years.","I have been living in Belgrade for five years."],"Radnja traje do sada → present perfect + for."],
+["Da sam znao, došao bih ranije.",["If I had known, I would have come earlier.","If I had known, I would have come sooner."],"Treći kondicional."],
+["Radujem se našem putovanju.",["I am looking forward to our trip.","I am looking forward to our journey.","I look forward to our trip."],"look forward to + imenica"],
+["Ne mogu da priuštim novi telefon.",["I cannot afford a new phone."],"afford"],
+["Da li znaš gde je stanica?",["Do you know where the station is?"],"Indirektno pitanje — normalan red reči."],
+["Kad sam bio dete, igrao sam fudbal svaki dan.",["When I was a child, I used to play football every day.","When I was a child, I played football every day.","When I was a kid, I played football every day.","When I was a kid, I used to play football every day."],"used to"],
+["Moram da donesem odluku do petka.",["I have to make a decision by Friday.","I must make a decision by Friday.","I need to make a decision by Friday."],"make a decision; 'do petka' = by Friday"],
+["Zavisi od vremena.",["It depends on the weather."],"depend on"],
+["Navikao sam da ustajem rano.",["I am used to getting up early.","I am used to waking up early."],"be used to + -ing"],
+["Ona je inženjerka.",["She is an engineer."],"Zanimanje + a/an"],
+["Koliko dugo učiš engleski?",["How long have you been learning English?","How long have you learned English?","How long have you been studying English?"],"present perfect continuous"],
+["Javiću ti kad stignem kući.",["I will let you know when I get home.","I will call you when I get home.","I will text you when I get home."],"Posle 'when' nema will."],
+["Rok je u ponedeljak.",["The deadline is on Monday."],"on + dan"],
+["Odložili su sastanak zbog kiše.",["They postponed the meeting because of the rain.","They put off the meeting because of the rain.","They postponed the meeting because of rain."],"postpone / put off"],
+["Nisam siguran da li ću moći da dođem.",["I am not sure if I will be able to come.","I am not sure whether I will be able to come.","I am not sure if I can come."],"be able to"],
+["Ostali smo bez mleka.",["We have run out of milk.","We ran out of milk."],"run out of"],
+["Šta bi uradio da dobiješ na lotou?",["What would you do if you won the lottery?"],"Drugi kondicional."],
+["Već sam jeo.",["I have already eaten.","I already ate."],"already + present perfect"],
+["On je odgovoran za marketing.",["He is responsible for marketing.","He is in charge of marketing."],"responsible for / in charge of"],
+["Ovaj film vredi pogledati.",["This film is worth watching.","This movie is worth watching.","This film is worth seeing.","This movie is worth seeing."],"worth + -ing"],
+["Rekla je da je umorna.",["She said she was tired.","She said that she was tired."],"Prepričani govor: is → was"],
+["Zaboravio sam da zaključam vrata.",["I forgot to lock the door."],"forget to"],
+["Udata je za lekara.",["She is married to a doctor."],"married to"],
+["Dobar sam u matematici.",["I am good at maths.","I am good at math.","I am good at mathematics."],"good at"],
+["Da sam na tvom mestu, prihvatio bih posao.",["If I were you, I would accept the job.","If I were you, I would take the job."],"If I were you…"],
+["Molim te, popuni ovaj formular.",["Please fill in this form.","Please fill out this form.","Please, fill in this form."],"fill in / fill out"]
+];
+
+window.DICT = [
+"I've been working here since last summer.",
+"Could you tell me where the nearest pharmacy is?",
+"If I had more time, I would learn to play the guitar.",
+"She's looking forward to her holiday in Greece.",
+"We ran out of coffee, so I went to the shop.",
+"The meeting has been postponed until next Thursday.",
+"He's responsible for the whole project.",
+"It depends on how much it costs.",
+"I used to live in a small town near the river.",
+"Don't hesitate to call me if you need anything.",
+"The weather was surprisingly warm for October.",
+"They're thinking about moving abroad next year.",
+"I'd rather stay at home tonight.",
+"How long have you known each other?",
+"There's no point in worrying about it now.",
+"My flight was delayed by three hours.",
+"Would you mind closing the window, please?",
+"I can't afford to buy a new car at the moment.",
+"She suggested that we should leave earlier.",
+"It's worth visiting the old town in the evening.",
+"I'm not used to working at the weekend.",
+"We should have booked a table in advance."
+];
+
+window.PROMPTS = [
+"Describe your perfect weekend. What would you do, and who with?",
+"Write about a person who has influenced you. Why are they important?",
+"What did you do yesterday? Use at least three past simple verbs.",
+"What are the pros and cons of working from home?",
+"Describe your hometown to a tourist. What should they see?",
+"Write about a mistake you made and what you learned from it.",
+"If you could live in any country, where would it be and why? (Use 'would'.)",
+"What have you achieved this year? (Use the present perfect.)",
+"Describe your favourite dish and how to make it.",
+"Write a short email to a colleague to postpone a meeting.",
+"What was your life like ten years ago? Use 'used to'.",
+"What are your plans for next summer?",
+"Describe a film or series you watched recently. Would you recommend it?",
+"Should children start learning English very early? Why or why not?",
+"Write a complaint to a hotel about a bad stay.",
+"What makes a good friend?",
+"Describe your daily routine at work or school.",
+"What piece of technology could you not live without? Why?",
+"Continue the story: 'I opened the door and couldn't believe my eyes…'",
+"What would you change about your city if you were the mayor?"
+];
+
+// base|past|past participle|Serbian
+window.VERBS = ("be|was/were|been|biti;become|became|become|postati;begin|began|begun|početi;break|broke|broken|slomiti;bring|brought|brought|doneti;build|built|built|graditi;buy|bought|bought|kupiti;catch|caught|caught|uhvatiti;choose|chose|chosen|izabrati;come|came|come|doći;cost|cost|cost|koštati;do|did|done|raditi;draw|drew|drawn|crtati;drink|drank|drunk|piti;drive|drove|driven|voziti;eat|ate|eaten|jesti;fall|fell|fallen|pasti;feel|felt|felt|osećati;find|found|found|naći;fly|flew|flown|leteti;forget|forgot|forgotten|zaboraviti;get|got|got/gotten|dobiti;give|gave|given|dati;go|went|gone|ići;grow|grew|grown|rasti;have|had|had|imati;hear|heard|heard|čuti;hold|held|held|držati;keep|kept|kept|čuvati;know|knew|known|znati;leave|left|left|otići, ostaviti;lend|lent|lent|pozajmiti (nekome);lose|lost|lost|izgubiti;make|made|made|praviti;meet|met|met|upoznati, sresti;pay|paid|paid|platiti;put|put|put|staviti;read|read|read|čitati;ride|rode|ridden|jahati, voziti (bicikl);rise|rose|risen|rasti, dizati se;run|ran|run|trčati;say|said|said|reći;see|saw|seen|videti;sell|sold|sold|prodati;send|sent|sent|poslati;sing|sang|sung|pevati;sit|sat|sat|sedeti;sleep|slept|slept|spavati;speak|spoke|spoken|govoriti;spend|spent|spent|potrošiti, provesti;stand|stood|stood|stajati;steal|stole|stolen|ukrasti;swim|swam|swum|plivati;take|took|taken|uzeti;teach|taught|taught|predavati, učiti nekoga;tell|told|told|reći, ispričati;think|thought|thought|misliti;throw|threw|thrown|baciti;understand|understood|understood|razumeti;wake|woke|woken|probuditi (se);wear|wore|worn|nositi (odeću);win|won|won|pobediti;write|wrote|written|pisati")
+  .split(";").map(s => s.split("|"));
+
+window.LESSONS = [
+{tag:"articles",t:"Articles: a, an, the",s:"Članovi",b:`<p>Srpski nema članove, pa je ovo najčešća greška. Pravilo: brojiva imenica u jednini <b>uvek</b> traži nešto ispred sebe (a, the, my, this…).</p><ul><li><b>a / an</b>: pominjemo prvi put ili jedno od mnogih. <i>I bought a car.</i> 'An' ide ispred samoglasničkog <i>zvuka</i>: an hour, a university.</li><li><b>the</b>: oboje znamo o čemu je reč, ili postoji samo jedno. <i>The car is red. The sun is hot.</i></li><li><b>Bez člana</b>: uopšteno, u množini ili kod nebrojivih imenica. <i>Dogs are loyal. I love music.</i></li><li>Zanimanja uvek imaju a/an: <i>She's a nurse.</i> (ne: She's nurse.)</li><li>Instrumenti idu sa the, sportovi bez njega: <i>play the piano, play tennis</i>.</li></ul>`},
+{tag:"pp",t:"Present perfect or past simple?",s:"Sadašnji perfekat ili prošlo vreme",b:`<p>Na srpskom kažemo 'Bio sam u Londonu' u oba slučaja. Engleski razlikuje da li je <b>vreme završeno i poznato</b> (past simple) ili je važna <b>veza sa sadašnjošću</b> (present perfect).</p><ul><li>Past simple uz yesterday, last week, in 2020, ago: <i>I saw him yesterday.</i></li><li>Present perfect za iskustvo (ever, never): <i>Have you ever been to Paris?</i></li><li>Za rezultat koji je važan sada: <i>I've lost my keys.</i> (još ih nemam)</li><li>Za nešto što traje do sada, uz for ili since: <i>I've lived here for five years.</i> Srpski tu koristi sadašnje vreme ('Živim ovde pet godina'), a engleski NE.</li><li>since + tačka u vremenu (since 2019, since Monday); for + period (for two weeks).</li></ul>`},
+{tag:"prep",t:"Prepositions",s:"Predlozi",b:`<p>Predlozi se retko prevode doslovno. Učite ih zajedno sa rečju uz koju idu.</p><ul><li><b>Vreme:</b> at 5 o'clock, at night · on Monday, on 5 May · in June, in 2024, in the morning</li><li><b>Mesto:</b> at the bus stop, at work · on the table, on the wall · in the room, in Belgrade</li><li>arrive <b>in</b> a city, arrive <b>at</b> a place. Nikad 'arrive to'.</li><li>depend <b>on</b> (zavisiti od), married <b>to</b> (udata za), good <b>at</b> (dobar u), interested <b>in</b>, afraid <b>of</b></li><li>listen <b>to</b> music, wait <b>for</b> someone, think <b>about</b> something</li></ul>`},
+{tag:"qo",t:"Questions and word order",s:"Red reči u pitanjima",b:`<p>Na srpskom pitanje često postavljamo samo intonacijom ('Ti živiš ovde?'). Engleski traži <b>pomoćni glagol</b> ispred subjekta.</p><ul><li>Upitna reč + pomoćni glagol + subjekat + glagol: <i>Where do you live? Why did she leave?</i></li><li>Uz 'to be' samo zamenimo mesta: <i>Are you tired?</i></li><li>Indirektna pitanja imaju normalan red reči: <i>Do you know where <b>the station is</b>?</i></li><li>Kada je who/what subjekat, nema do/did: <i>Who called you? What happened?</i></li><li>Question tags: <i>You're Serbian, aren't you? He likes jazz, doesn't he?</i></li></ul>`},
+{tag:"cond",t:"Conditionals",s:"Kondicionali",b:`<p>Srpski 'ako' i 'kad bi' lepo odgovaraju engleskom, ali su glagolska vremena drugačija.</p><ul><li><b>Prvi</b> (realno): If + present, will. <i>If it rains, I'll stay home.</i> Posle if nema will!</li><li><b>Drugi</b> (nerealno sada): If + past, would. <i>If I had money, I would travel.</i> If I were you…</li><li><b>Treći</b> (prošlost koja se ne može promeniti): If + had + V3, would have + V3. <i>If I had known, I would have come.</i></li><li>Isto pravilo važi za when, as soon as, before, after, until: <i>I'll call you when I get home.</i></li></ul>`},
+{tag:"ger",t:"-ing or to + infinitive?",s:"Gerund ili infinitiv",b:`<p>Posle nekih glagola ide -ing, posle drugih to + infinitiv. Najbolje je učiti ih napamet, u grupama.</p><ul><li><b>-ing:</b> enjoy, mind, avoid, finish, suggest, keep, consider, can't stand</li><li><b>to + infinitiv:</b> want, decide, hope, plan, agree, refuse, manage, afford, promise</li><li>Posle predloga uvek ide -ing: <i>I'm interested in learning. Thanks for helping.</i> Isto važi za: look forward <b>to</b> seeing.</li><li>Neki glagoli menjaju značenje: <i>stop smoking</i> (prestati da puši) i <i>stop to smoke</i> (stati da bi zapalio); <i>remember to lock</i> (setiti se da zaključaš) i <i>remember locking</i> (sećati se da si zaključao).</li></ul>`},
+{tag:"makedo",t:"Make or do?",s:"Make ili do",b:`<p>Oba glagola znače 'raditi' ili 'praviti'. Grubo pravilo: <b>make</b> znači stvarati nešto novo, a <b>do</b> se koristi za aktivnosti, posao i zadatke.</p><ul><li><b>make:</b> a mistake, a decision, a cake, money, noise, a phone call, an effort, progress, friends</li><li><b>do:</b> homework, the dishes, a favour, business, exercise, your best, the shopping, research</li></ul>`},
+{tag:"rep",t:"Reported speech",s:"Indirektni govor",b:`<p>Kada prepričavamo, glagol obično ide 'korak unazad' u prošlost. Srpski to ne radi ('Rekla je da je umorna'), zato je ovo česta greška.</p><ul><li>am/is → was: <i>'I'm tired.' → She said she was tired.</i></li><li>past simple / present perfect → past perfect: <i>'I finished.' → He said he had finished.</i></li><li>will → would, can → could</li><li>Pitanja postaju izjave: <i>'Where do you work?' → He asked me where I worked.</i></li><li>Naredbe: tell + osoba + (not) to: <i>They told us not to be late.</i></li></ul>`},
+{tag:"used",t:"Used to, be used to, get used to",s:"Navike",b:`<p>Tri slična izraza sa tri različita značenja.</p><ul><li><b>used to + infinitiv</b> = nekada (ali više ne): <i>I used to smoke.</i> U pitanju i negaciji: <i>Did you use to…? I didn't use to…</i></li><li><b>be used to + -ing</b> = biti navikao: <i>I'm used to working late.</i></li><li><b>get used to + -ing</b> = navikavati se: <i>I'm getting used to driving on the left.</i></li></ul>`},
+{tag:"ff",t:"False friends",s:"Lažni prijatelji",b:`<p>Ove reči zvuče kao srpske, ali znače nešto drugo. Vežbajte ih i u špilu kartica 'False friends'.</p><ul><li><b>actual</b> = stvaran (aktuelan = current)</li><li><b>eventually</b> = na kraju (eventualno = possibly)</li><li><b>sympathetic</b> = saosećajan (simpatičan = nice)</li><li><b>ambulance</b> = kola hitne pomoći (ambulanta = clinic)</li><li><b>billion</b> = milijarda (bilion = trillion)</li><li><b>lecture</b> = predavanje (lektira = set reading)</li></ul>`}
+];
+
+window.PRON = [
+{t:"The 'th' sounds",s:"Vrh jezika stavite lagano između zuba. Ne izgovarajte ga kao t, d, s ili f.",w:["think","three","thank you","birthday","this","that","mother","weather","clothes","throughout"]},
+{t:"W or V",s:"Za W zaokružite usne kao za 'u', a zubi ne dodiruju usnu. Za V gornji zubi dodiruju donju usnu.",w:["west","vest","wine","vine","wet","vet","we","very well"]},
+{t:"Short and long vowels",s:"U srpskom dužina samoglasnika retko menja značenje, a u engleskom ga menja stalno.",w:["ship","sheep","live","leave","full","fool","sit","seat","pull","pool"]},
+{t:"Silent letters",s:"Ova slova se pišu, ali se ne izgovaraju.",w:["Wednesday","comfortable","vegetable","island","knife","receipt","listen","foreign","half","hour"]},
+{t:"Word stress",s:"Naglasak menja mesto u porodici reči. Naglašeni slog je napisan velikim slovima.",w:["PHOtograph","phoTOgraphy","photoGRAPHic","deVELop","eCONomy","ecoNOMic","hoTEL","deTERmine"]},
+{t:"-ed endings",s:"Tri izgovora: /t/ posle p, k, s, sh, ch (worked); /d/ posle zvučnih glasova (played); /ɪd/ samo posle t i d (wanted).",w:["worked","stopped","watched","played","called","opened","wanted","needed","decided"]},
+{t:"The schwa /ə/",s:"Najčešći glas u engleskom: kratko, opušteno 'ə' u nenaglašenim slogovima.",w:["banana","about","teacher","doctor","Saturday","chocolate","a cup of tea","fish and chips"]}
+];
+
+</script>
+<script>
+window.addEventListener("error",e=>{const m=document.getElementById("main");if(m&&m.textContent.includes("Loading"))m.innerHTML="<p style=\"padding:24px\">Something went wrong: "+String(e.message).replace(/</g,"&lt;")+"</p>"});
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -433,7 +769,7 @@ document.addEventListener('input',e=>{const f=e.target.dataset&&e.target.dataset
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&V&&V.n==='verbs'){e.preventDefault();if(e.target.id==='vp')$('#vpp').focus();else if(!V.res)A.vcheck()}});
 let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();if(!V)render()}});
 render();
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
 }
 </script>
 </body>

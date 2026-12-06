@@ -7,7 +7,7 @@ opens full-screen like a normal app, and works offline.
 | File | What it is |
 |---|---|
 | index.html | The whole app (screens, logic, styles) |
-| data.js | All learning content: words, quizzes, translations, lessons. Edit to add more. |
+| (content is inside index.html: edit the word lists near the top of the script) |
 | manifest.json, sw.js | Make it installable and offline-capable |
 | icon-*.png, apple-touch-icon.png | Home-screen icons |
 

@@ -21,15 +21,12 @@
    PICTURE: the cobalt band with today's progress ring and the 7-day strip.
    COLOUR and TYPE: cobalt field, coral for actions, sun-yellow for streaks; Nunito throughout.
    LAYOUT: one phone column (max 560px), fixed bottom tab bar, safe-area padding for iPhone. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1230);--ink:light-dark(#121833,#eef1ff);--mut:light-dark(#5b6283,#a6acd0);
---card:light-dark(#f3f4f9,#182048);--line:light-dark(#e2e5f0,#262f60);
---blue:#2346d8;--blue2:light-dark(#2346d8,#3d5cf0);--coral:#ff6b4a;--sun:#ffd34d;--good:#1f9d63;--bad:#d9463b;
---goodbg:light-dark(#e4f6ec,#123a2b);--badbg:light-dark(#fde8e5,#401a1a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--blue:#2346d8;--coral:#ff6b4a;--sun:#ffd34d;--good:#1f9d63;--bad:#d9463b;--bg:#ffffff;--ink:#121833;--mut:#5b6283;--card:#f3f4f9;--line:#e2e5f0;--blue2:#2346d8;--goodbg:#e4f6ec;--badbg:#fde8e5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1230;--ink:#eef1ff;--mut:#a6acd0;--card:#182048;--line:#262f60;--blue2:#3d5cf0;--goodbg:#123a2b;--badbg:#401a1a}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#0d1230;--ink:#eef1ff;--mut:#a6acd0;--card:#182048;--line:#262f60;--blue2:#3d5cf0;--goodbg:#123a2b;--badbg:#401a1a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,ui-rounded,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,ui-rounded,system-ui,-apple-system,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}

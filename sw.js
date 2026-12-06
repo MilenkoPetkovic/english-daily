@@ -1,6 +1,6 @@
 // Offline support: the app works without internet after the first visit.
 // Bump VERSION whenever you change index.html or data.js so phones pick up the update.
-const VERSION = 'english-daily-v3';
+const VERSION = 'english-daily-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
